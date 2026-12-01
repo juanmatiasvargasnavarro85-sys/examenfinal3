@@ -1,55 +1,45 @@
 # examenfinal3
 
-## Paso 3: primer componente
+Pantalla de perfil implementada en React Native con Expo y TypeScript a partir de la imagen y las especificaciones de Figma proporcionadas.
 
-Implementación del botón **Logout** observado en el diseño de referencia:
-[Figma, marco 1:2](https://www.figma.com/design/rIKsIGOm8TSv6rkPoR90CA/Sin-t%C3%ADtulo?node-id=1-2).
+## Ejecutar
 
-Tecnologías: React Native, Expo y TypeScript.
-
-### Atomic Design
-
-`src/components/atoms/LogoutButton.tsx` es un **átomo**: una acción individual
-que puede reutilizarse en distintas pantallas. Recibe la acción por `onPress`,
-permite cambiar el texto con `label` y deshabilitar la interacción con `disabled`.
-Incluye estados visuales normal, presionado y deshabilitado, y etiqueta accesible.
-
-Se conservaron el texto blanco y el fondo rosado del botón observado. Los
-valores de color y tamaño son aproximados a la referencia visual; se utiliza
-una altura mínima de 44 para facilitar la interacción táctil.
-
-### Ejecutar
-
-Requisito: Node.js 20.19.4 o superior (se recomienda Node.js 22 LTS).
+Requiere Node 20.19.4 o superior; se recomienda Node 22 LTS.
 
 ```sh
 npm install
 npm run web
 ```
 
-Para un dispositivo móvil: `npm start` y usar un cliente compatible con Expo
-SDK 54, o una compilación de desarrollo. El simulador iOS requiere macOS y Xcode.
+## Atomic Design
 
-### Uso del componente
+- Átomos: AppIcon, Avatar y LogoutButton.
+- Moléculas: NotificationButton y SettingRow.
+- Organismos: ProfileCard, SettingsMenu y BottomNavigation.
+- Plantilla: ProfileLayout organiza contenido y navegación inferior.
+- Página: ProfilePage integra los datos y las acciones.
 
-```tsx
-import { LogoutButton } from './src/components/atoms/LogoutButton';
+## Entregas
 
-<LogoutButton onPress={cerrarSesion} />
-```
+1. Repositorio: https://github.com/juanmatiasvargasnavarro85-sys/examenfinal3
+2. Diseño: https://www.figma.com/design/rIKsIGOm8TSv6rkPoR90CA/Sin-t%C3%ADtulo?node-id=1-2
+3. Primer componente: `src/components/organisms/ProfileCard.tsx`.
+4. Segundo componente: `src/components/organisms/SettingsMenu.tsx`.
+5. Vista completa: `src/pages/ProfilePage.tsx`.
 
-`App.tsx` contiene una demostración aislada: al presionar el botón aparece un
-mensaje de confirmación. No hay autenticación integrada; en la aplicación real
-se conecta `onPress` con la función de cierre de sesión.
+La documentación de los cinco pasos se encuentra en `outputs/ExamenFinal3_Documentacion.docx`; las capturas reales están en `docs/`.
 
-### Verificación
+## Comportamiento
+
+Las notificaciones y las opciones abren diálogos de demostración. Logout pide confirmación y cambia al estado de sesión cerrada; se puede volver a la pantalla. Inicio y Reservas informan que esas vistas no forman parte de esta entrega. No hay servidor ni autenticación real.
+
+La pantalla usa fondo #F6F6F6, tarjetas blancas, texto Inter, botón #EB4646 y perfil activo #32B768. El ancho máximo es 375 y la altura de referencia es 812. En dispositivos bajos el contenido puede desplazarse y la barra inferior permanece visible. El avatar se muestra mediante una ventana visual sobre la referencia local; el resto de la interfaz son componentes independientes.
+
+## Verificar
 
 ```sh
 npm run typecheck
 npm run build:web
 ```
 
-Para comprobar la interacción, abrir la demostración y presionar **Logout**.
-Debe aparecer “Botón presionado correctamente.”
-
-Documentación: [Pressable de React Native](https://reactnative.dev/docs/pressable).
+Validación realizada en navegador: carga de la pantalla, Language, notificaciones, cancelar y confirmar Logout, volver a la demostración y ancho móvil de 320 px sin desbordamiento horizontal.

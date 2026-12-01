@@ -15,5 +15,5 @@ export function NotificationButton({ count, onPress }: { count: number; onPress:
 const styles = StyleSheet.create({
   button: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#F9F9F9', alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: 0, right: 0, minWidth: 12, height: 12, paddingHorizontal: 2, borderRadius: 6, backgroundColor: '#F24F4F', alignItems: 'center', justifyContent: 'center' },
-  count: { fontSize: 8, lineHeight: 10, fontWeight: '500', color: '#F9F9F9' },
+  count: { fontFamily: 'Inter_500Medium', fontSize: 8, lineHeight: 10, color: '#F9F9F9' },
 });

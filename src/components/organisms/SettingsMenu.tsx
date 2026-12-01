@@ -6,7 +6,7 @@ export type SettingAction = 'account' | 'language' | 'feedback' | 'rating' | 've
 
 export function SettingsMenu({ onSelect }: { onSelect: (action: SettingAction) => void }) {
   return (
-    <View style={styles.menu}>
+    <View testID="settings-menu" style={styles.menu}>
       <View style={styles.account}>
         <SettingRow icon="person-circle-outline" label="Account setting" edit onPress={() => onSelect('account')} />
       </View>

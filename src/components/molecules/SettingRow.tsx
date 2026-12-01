@@ -23,7 +23,7 @@ export function SettingRow({ label, icon, onPress, edit = false }: SettingRowPro
 const styles = StyleSheet.create({
   row: { minHeight: 42, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 24 },
   account: { minHeight: 70 },
-  label: { flex: 1, marginLeft: 24, fontSize: 18, lineHeight: 24, color: colors.text },
+  label: { flex: 1, marginLeft: 24, fontFamily: 'Inter_400Regular', fontSize: 18, lineHeight: 24, color: colors.text },
   accountLabel: { marginLeft: 8 },
   pressed: { backgroundColor: '#F3F4F6', borderRadius: 11 },
 });
